@@ -13,6 +13,10 @@ interface RecognitionResult {
   matchPercent: number;
 }
 
+// Recognition endpoint, configurable at build time via VITE_API_URL
+const API_URL: string =
+  import.meta.env.VITE_API_URL || 'https://muchnic.tail9dec88.ts.net/submission';
+
 // This function sends the image to the real API endpoint
 export const recognizeFace = async (imageData: string): Promise<RecognitionResult> => {
   try {
@@ -25,7 +29,7 @@ export const recognizeFace = async (imageData: string): Promise<RecognitionResul
     };
     
     // Make the POST request to the specified endpoint
-    const response = await fetch('https://muchnic.tail9dec88.ts.net/submission', {
+    const response = await fetch(API_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
